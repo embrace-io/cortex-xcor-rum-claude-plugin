@@ -11,6 +11,11 @@ claude plugin install cortex-xcor-rum@cortex-xcor-rum
 
 After you install the plugin, run `/mcp` and sign in to `plugin:cortex-xcor-rum:xcor-rum` (or the name you gave it, if you added the server yourself) with your XCOR RUM account.
 
-The current skills are `/cortex-xcor-rum:apple-doctor` and `/cortex-xcor-rum:android-doctor`, which troubleshoot SDK integration issues on each platform, `/cortex-xcor-rum:apple-migrate-6-to-7`, which migrates an Apple platform app from SDK 6.x to 7.x and builds it to verify, and `/cortex-xcor-rum:flutter-integrate`, which adds the SDK to a Flutter app, builds each platform and helps you produce a first session.
+The current skills are:
+
+- `/cortex-xcor-rum:apple-doctor` troubleshoots SDK integration issues on Apple platforms.
+- `/cortex-xcor-rum:android-doctor` troubleshoots SDK integration issues on Android.
+- `/cortex-xcor-rum:apple-migrate-6-to-7` migrates an Apple platform app from SDK 6.x to 7.x and builds it to verify.
+- `/cortex-xcor-rum:flutter-initial-integration` adds the SDK to a mobile Flutter app, builds each platform and helps you produce a first session.
 
 See the [repository README](https://github.com/embrace-io/cortex-xcor-rum-claude-plugin#readme) for sign-in, example prompts, troubleshooting and update steps.

@@ -45,13 +45,13 @@ The plugin holds all of our Claude skills. Each skill runs as `/cortex-xcor-rum:
 | `/cortex-xcor-rum:apple-doctor` | Troubleshoots XCOR RUM SDK integration issues on Apple platforms (iOS, tvOS and watchOS), including the iOS side of React Native, Flutter and Unity apps, such as unsymbolicated crashes, missing crashes, uncaptured network calls, build failures after an upgrade, and dSYM upload failures. |
 | `/cortex-xcor-rum:android-doctor` | Troubleshoots XCOR RUM SDK integration issues on native Android and the Android side of React Native, such as missing NDK crashes, failed mapping uploads, a stripped `embrace-config.json`, dependency conflicts, and missing sessions. |
 | `/cortex-xcor-rum:apple-migrate-6-to-7` | Migrates an Apple platform app from the XCOR RUM Apple SDK 6.x to 7.x. It rewrites every 6.x call site, removes the dropped crash products, asks before changing anything that has no 7.x replacement, builds the project, and lists the behavior changes that compile cleanly, such as the new session model. |
-| `/cortex-xcor-rum:flutter-integrate` | Adds the XCOR RUM SDK to a Flutter app. It adds the `embrace` package, starts the SDK from Dart, `AppDelegate.swift` and the Android Gradle build, builds each platform, and walks you through producing a first session so the dashboard can verify the integration. |
+| `/cortex-xcor-rum:flutter-initial-integration` | Adds the XCOR RUM SDK to a mobile Flutter app (iOS and Android) for the first time. It adds the `embrace` package, starts the SDK from Dart, `AppDelegate.swift` and the Android Gradle build, builds each platform, and walks you through producing a first session so the dashboard can verify the integration. |
 
 Both doctor skills match your problem against a catalog of recurring tech-support patterns. They check your codebase and your app's data from the MCP server, then return a diagnosis, a fix, or an escalation package for XCOR RUM support. Each one sends issues for the other platform to its counterpart.
 
 The migration skill edits your code and runs your build (`xcodebuild`, `swift build`, or `pod install` for CocoaPods), so start it on a clean working tree. It escalates instead of guessing when it finds Objective-C calls to the SDK, a custom `CrashReporter`, an `appGroupId`, or a call it has no mapping for.
 
-The Flutter integration skill edits your code and runs `flutter pub add`, `flutter build` and, if you ask, `flutter run`. It asks for a separate App ID for iOS and for Android, because XCOR RUM gives each platform its own app, and for your API token. It writes the token only to `embrace-config.json`, and asks whether to add that file to `.gitignore`.
+The Flutter integration skill edits your code and runs `flutter pub add`, `flutter build` and, if you ask, `flutter run`. It asks for a separate App ID for iOS and for Android, because XCOR RUM gives each platform its own app. It doesn't ask for your API token or write it to a file: `embrace-config.json` holds only the Android App ID and is safe to commit, and release builds read the token from the `EMBRACE_API_TOKEN` environment variable to upload mapping files and symbols.
 
 ## Example prompts
 
@@ -61,7 +61,7 @@ Call a skill by name and describe the problem:
 /cortex-xcor-rum:apple-doctor crashes aren't symbolicated since we moved to Xcode Cloud
 /cortex-xcor-rum:android-doctor NDK crashes stopped after upgrading to 7.x
 /cortex-xcor-rum:apple-migrate-6-to-7
-/cortex-xcor-rum:flutter-integrate
+/cortex-xcor-rum:flutter-initial-integration
 ```
 
 Or describe the problem in plain language and let Claude pick the skill:

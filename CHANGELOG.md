@@ -10,7 +10,7 @@ First release of the consolidated plugin.
 
 - One `cortex-xcor-rum` plugin with the `apple-doctor` and `android-doctor` skills, invoked as `/cortex-xcor-rum:apple-doctor` and `/cortex-xcor-rum:android-doctor`. `apple-doctor` covers iOS, tvOS and watchOS apps.
 - The `apple-migrate-6-to-7` skill, invoked as `/cortex-xcor-rum:apple-migrate-6-to-7`, migrates an Apple platform app from SDK 6.x to 7.x with a verified API mapping (`API_MAPPING.md`) and a build to verify. It covers 7.0 and 7.1.
-- The `flutter-integrate` skill, invoked as `/cortex-xcor-rum:flutter-integrate`, adds the `embrace` package to a Flutter app, wires the Dart, iOS and Android start-up code for the native SDK versions the package pins, builds each platform, and walks the user through producing a first session. It was written against `embrace` 4.9.0 (`EmbraceIO` 6.21.0, Android SDK 8.4.0).
+- The `flutter-initial-integration` skill, invoked as `/cortex-xcor-rum:flutter-initial-integration`, adds the `embrace` package to a mobile Flutter app, checks the native minimums, wires the Dart, iOS and Android start-up code for the native SDK versions the package pins, builds each platform, and walks the user through producing a first session. It keeps the API token out of `embrace-config.json` and points release builds at `EMBRACE_API_TOKEN`.
 - The plugin bundles the XCOR RUM MCP server (`https://mcp.embrace.io/mcp`, OAuth) in `.mcp.json`.
 - A listing icon at `.claude-plugin/icon.png`: the Cortex XCOR mark on a dark 1024 px square.
 - `privacyPolicyUrl` in `plugin.json`.
